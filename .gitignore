@@ -12,3 +12,4 @@ __pycache__/
 
 # Checkpoints do Jupyter Notebook
 .ipynb_checkpoints/
+physics-data-analysis/data/raw/
