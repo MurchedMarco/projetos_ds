@@ -13,3 +13,7 @@ __pycache__/
 # Checkpoints do Jupyter Notebook
 .ipynb_checkpoints/
 physics-data-analysis/data/raw/
+
+# Ignora dados brutos e pacote de referencia em qualquer subpasta
+**/data/raw/
+free-fall-reproducibility-2.0.1/

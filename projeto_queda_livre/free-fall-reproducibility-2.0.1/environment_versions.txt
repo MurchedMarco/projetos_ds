@@ -1,8 +1,0 @@
-Environment used to regenerate the numerical results and figures in this package:
-
-Python 3.13.18
-NumPy 2.5.3
-pandas 3.0.5
-SciPy 1.18.1
-scikit-learn 1.9.1
-Matplotlib 3.11.2
