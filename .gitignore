@@ -1,0 +1,14 @@
+# Dados brutos
+data/raw/
+
+# Ambiente virtual Python
+.venv/
+venv/
+env/
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+
+# Checkpoints do Jupyter Notebook
+.ipynb_checkpoints/
