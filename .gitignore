@@ -17,3 +17,10 @@ physics-data-analysis/data/raw/
 # Ignora dados brutos e pacote de referencia em qualquer subpasta
 **/data/raw/
 free-fall-reproducibility-2.0.1/
+
+# Arquivos temporarios de compilacao LaTeX
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz

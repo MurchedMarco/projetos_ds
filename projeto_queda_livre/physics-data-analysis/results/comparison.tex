@@ -1,0 +1,73 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- PREÂMBULO COMPATÍVEL COM PDFLATEX ---
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese, english]{babel}
+
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+
+% --- PACOTES CONDICIONAIS ---
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+\title{Comparação Numérica e Física: Track A (Bibliotecas) vs. Track B (Manual)}
+\author{Projeto de Análise de Dados de Queda Livre}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Convenções e Modelo Avaliado}
+
+Ambas as trilhas avaliam o mesmo conjunto de dados (\texttt{free\_fall\_measurements.csv}, $n = 119$) e o mesmo modelo quadrático livre:
+\[
+h(t) = c_0 + v_0 t + c_2 t^2, \qquad g = 2 c_2
+\]
+com resíduo definido como $r_i = h_{\text{obs}, i} - h_{\text{pred}, i}$ e discrepância relativa calculada em relação a $|g_A|$ (quando $g_A \neq 0$):
+\[
+\delta_{\text{rel}} = \frac{|g_B - g_A|}{|g_A|}
+\]
+
+\section{Comparação no Conjunto Completo ($n = 119$)}
+
+\subsection{Valores Estimados por Trilha}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparação entre Track A (\texttt{numpy.polyfit}) e Track B (Equações Normais $3 \times 3$) para $n = 119$.}
+\begin{tabular}{l l r r}
+\toprule
+Métrica / Parâmetro & Unidade & Track A & Track B \\
+\midrule
+Intercepto ($c_0$) & $\text{m}$ & $-0{,}008791$ & $-0{,}008791$ \\
+Velocidade inicial ($v_0 = c_1$) & $\text{m/s}$ & $0{,}456362$ & $0{,}456362$ \\
+Coeficiente quadrático ($c_2$) & $\text{m/s}^2$ & $4{,}573693$ & $4{,}573693$ \\
+Aceleração ($g = 2 c_2$) & $\text{m/s}^2$ & $9{,}147387$ & $9{,}147387$ \\
+Erro quadrático médio ($\text{RMSE}$) & $\text{m}$ & $0{,}002460$ & $0{,}002460$ \\
+Erro quadrático médio ($\text{RMSE}$) & $\text{mm}$ & $2{,}460$ & $2{,}460$ \\
+Coeficiente de determinação ($R^2$) & --- & $0{,}999851$ & $0{,}999851$ \\
+\bottomrule
+\end{tabular}
+\label{tab:track_a_vs_track_b}
+\end{table}
+
+\subsection{Leituras Rápidas da Comparação}
+
+\begin{itemize}
+    \item \textbf{Equivalência numérica:} Os parâmetros e métricas coincidem em todas as casas exibidas para $n = 119$, com discrepância relativa em $g$ dada por $|g_B - g_A| / |g_A| \approx 0$ dentro da precisão em ponto flutuante.
+    \item \textbf{Velocidade na 1ª fotoporta ($v_0 > 0$):} O valor $v_0 \approx 0{,}456\text{ m/s}$ indica que o cronômetro não começa no repouso absoluto no instante de disparo do primeiro feixe.
+    \item \textbf{Qualidade do ajuste no intervalo:} O $\text{RMSE}$ na ordem de $2{,}46\text{ mm}$ e o $R^2 \approx 0{,}99985$ mostram boa aderência estatística ao polinômio quadrático na faixa observada, sem garantir por si só que $g$ coincida com a aceleração da gravidade local.
+\end{itemize}
+
+\section{Discussão Crítica: Estabilidade Numérica e Validade Física}
+
+\begin{itemize}
+    \item \textbf{Estabilidade numérica:} A formulação por equações normais $(X^T X)\beta = X^T h$ eleva a escala temporal até $t^4$, aumentando o condicionamento do sistema em comparação a decomposições ortogonais (como QR ou SVD usadas em bibliotecas científicas). Em amostras menores ou com intervalos de tempo estreitos, perturbações nos dados podem amplificar oscilações entre $c_0$, $v_0$ e $c_2$.
+    \item \textbf{Validade física:} O valor estimado de $g \approx 9{,}15\text{ m/s}^2$ (abaixo de $\approx 9{,}8\text{ m/s}^2$) e o intercepto $c_0 \neq 0$ indicam acoplamento entre $v_0$ e $a$, possíveis atrasos de detecção ou geometria do aparato de queda livre, além de não isolarem efeitos como arrasto ou empuxo.
+\end{itemize}
+
+\end{document}
