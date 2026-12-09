@@ -27,7 +27,7 @@ Investigação experimental e numérica da aceleração da gravidade ($g$) e dos
 
 1. **Clone o repositório e configure o ambiente virtual:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/MurchedMarco/projetos_ds.git
    cd projetos_ds
    python3 -m venv .venv
    source .venv/bin/activate
@@ -35,7 +35,7 @@ Investigação experimental e numérica da aceleração da gravidade ($g$) e dos
    ```
 
 2. **Recupere os dados brutos (ignorados pelo Git):**
-   * Baixe o dataset `free_fall_measurements.csv` no Zenodo via DOI **[10.5281/zenodo.24180985](https://doi.org)** (v2.0.0+) e salve-o em `projeto_queda_livre/physics-data-analysis/data/raw/free_fall_measurements.csv`.
+   * Baixe o dataset `free_fall_measurements.csv` no Zenodo via DOI **[10.5281/zenodo.24180985](https://doi.org/10.5281/zenodo.24180985)** (v2.0.0+) e salve-o em `projeto_queda_livre/physics-data-analysis/data/raw/free_fall_measurements.csv`.
 
 3. **Execute o Track B (Python Puro) e os testes:**
    ```bash
@@ -48,4 +48,4 @@ Investigação experimental e numérica da aceleração da gravidade ($g$) e dos
 
 ## Licenças
 * **Código-fonte:** [MIT License](projeto_queda_livre/physics-data-analysis/LICENSE)
-* **Dados experimentais originais:** [CC BY 4.0](https://creativecommons.org) (A. Brito, M. X. Amorim, E. N. Lima — UFMT)
+* **Dados experimentais originais:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (A. Brito, M. X. Amorim, E. N. Lima — UFMT)
